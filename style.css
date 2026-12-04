@@ -14,6 +14,8 @@ button, .btn { cursor: pointer; }
 button { background: #2563eb; border-color: #2563eb; }
 #login { margin: auto; width: min(320px, 90%); display: flex; flex-direction: column; gap: 10px; text-align: center; }
 #err { color: #f87171; }
+.install { background: #1b1f27; border-color: #333a46; }
+#install-hint { color: #fbbf24; font-size: 14px; }
 #chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #status, #note { padding: 8px; text-align: center; color: #9ca3af; font-size: 14px; }
 #note { color: #fbbf24; padding: 0 8px; }

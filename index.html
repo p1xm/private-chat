@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>شات خاص</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
   <form id="login">
@@ -13,6 +18,8 @@
     <input id="pass" type="password" placeholder="كلمة السر" required>
     <button>دخول</button>
     <div id="err"></div>
+    <button type="button" id="install" class="install" hidden>📲 تنزيل كتطبيق</button>
+    <div id="install-hint" hidden></div>
   </form>
 
   <main id="chat" hidden>
@@ -35,5 +42,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="firebase-config.js"></script>
   <script src="app.js"></script>
+  <script src="install.js"></script>
 </body>
 </html>
