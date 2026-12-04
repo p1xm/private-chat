@@ -1,9 +1,9 @@
 {
   "rules": {
     "messages": {
-      ".read": "auth != null && (auth.token.email === 'first@example.com' || auth.token.email === 'second@example.com')",
+      ".read": "auth != null && (auth.token.email === 'user1@private-chat.app' || auth.token.email === 'user2@private-chat.app')",
       "$id": {
-        ".write": "auth != null && (auth.token.email === 'first@example.com' || auth.token.email === 'second@example.com') && (!newData.exists() || (!data.exists() && newData.child('from').val() === auth.uid))",
+        ".write": "auth != null && (auth.token.email === 'user1@private-chat.app' || auth.token.email === 'user2@private-chat.app') && (!newData.exists() || (!data.exists() && newData.child('from').val() === auth.uid))",
         ".validate": "newData.hasChildren(['from','name','type','data','createdAt'])",
         "from": { ".validate": "newData.isString()" },
         "name": { ".validate": "newData.isString() && newData.val().length <= 20" },
@@ -11,16 +11,16 @@
         "data": { ".validate": "newData.isString() && newData.val().length <= 2000000" },
         "createdAt": { ".validate": "newData.val() === now" },
         "openedAt": {
-          ".write": "auth != null && (auth.token.email === 'first@example.com' || auth.token.email === 'second@example.com') && !data.exists() && root.child('messages').child($id).exists() && root.child('messages').child($id).child('from').val() !== auth.uid",
+          ".write": "auth != null && (auth.token.email === 'user1@private-chat.app' || auth.token.email === 'user2@private-chat.app') && !data.exists() && root.child('messages').child($id).exists() && root.child('messages').child($id).child('from').val() !== auth.uid",
           ".validate": "newData.val() === now"
         },
         "$other": { ".validate": false }
       }
     },
     "presence": {
-      ".read": "auth != null && (auth.token.email === 'first@example.com' || auth.token.email === 'second@example.com')",
+      ".read": "auth != null && (auth.token.email === 'user1@private-chat.app' || auth.token.email === 'user2@private-chat.app')",
       "$uid": {
-        ".write": "auth != null && auth.uid === $uid && (auth.token.email === 'first@example.com' || auth.token.email === 'second@example.com')"
+        ".write": "auth != null && auth.uid === $uid && (auth.token.email === 'user1@private-chat.app' || auth.token.email === 'user2@private-chat.app')"
       }
     }
   }

@@ -151,15 +151,19 @@ function start(user) {
 
 $('login').onsubmit = async e => {
   e.preventDefault();
-  me = $('name').value.trim().slice(0, 20);
+  me = $('name').value.trim().toLowerCase().slice(0, 20);
   $('err').textContent = '';
+  if (!/^[a-z0-9_.-]+$/.test(me)) {
+    $('err').textContent = 'اكتب الاسم بحروف انجليزي وأرقام بس';
+    return;
+  }
   try {
     await auth.setPersistence(firebase.auth.Auth.Persistence.NONE); // كلمة السر مطلوبة كل مرة
-    const { user } = await auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value);
+    const { user } = await auth.signInWithEmailAndPassword(me + '@private-chat.app', $('pass').value);
     $('pass').value = '';
     start(user);
   } catch {
-    $('err').textContent = 'الإيميل أو كلمة السر غلط';
+    $('err').textContent = 'الاسم أو كلمة السر غلط';
   }
 };
 
